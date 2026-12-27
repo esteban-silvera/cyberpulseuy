@@ -1,1 +1,54 @@
 @import "tailwindcss";
+
+/* Cuadrícula digital del Hero */
+
+.cyber-grid {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  perspective: 350px;
+  perspective-origin: center 45%;
+
+  mask-image: linear-gradient(
+  to bottom,
+  transparent 55%,
+  black 70%,
+  black 80%,
+  transparent 100%
+);
+}
+
+.cyber-grid::before {
+  content: "";
+  position: absolute;
+
+  width: 200%;
+  height: 100%;
+  left: -50%;
+  top: 55%;
+
+  background-image:
+    linear-gradient(
+      rgba(0, 212, 255, 0.22) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 212, 255, 0.22) 1px,
+      transparent 1px
+    );
+
+  background-size: 50px 50px;
+
+  transform: rotateX(65deg);
+  transform-origin: top center;
+}
+/* Ajustes de la cuadrícula para dispositivos móviles */
+
+@media (max-width: 767px) {
+  .cyber-grid::before {
+    background-size: 32px 32px;
+  }
+}

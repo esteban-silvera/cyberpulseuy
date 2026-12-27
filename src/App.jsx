@@ -1,4 +1,5 @@
 import Navbar from './components/Navbar'
+import Hero from './components/Hero'
 
 function App() {
   return (
@@ -6,17 +7,8 @@ function App() {
 
       <Navbar />
 
-      <main
-        id="inicio"
-        className="flex flex-col items-center justify-center px-4 py-32 text-center"
-      >
-        <h1 className="text-4xl md:text-6xl font-bold text-white">
-          CyberPulse<span className="text-cyan-400">UY</span>
-        </h1>
-
-        <p className="text-slate-400 text-lg mt-4">
-          El pulso de la ciberseguridad en Uruguay
-        </p>
+      <main>
+        <Hero />
       </main>
 
     </div>
