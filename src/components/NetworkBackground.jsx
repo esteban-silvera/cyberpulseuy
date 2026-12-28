@@ -1,7 +1,15 @@
 import { useEffect, useRef } from 'react'
 
-function NetworkBackground() {
+function NetworkBackground({ themeColor = '#22D3EE' }) {
   const canvasRef = useRef(null)
+  const colorRef = useRef(themeColor)
+  const redrawRef = useRef(null)
+
+  // Actualizar el color sin reiniciar la animación
+  useEffect(() => {
+    colorRef.current = themeColor
+    redrawRef.current?.()
+  }, [themeColor])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -222,17 +230,20 @@ function NetworkBackground() {
         ctx.moveTo(a.currentX, a.currentY)
         ctx.lineTo(b.currentX, b.currentY)
 
-        ctx.strokeStyle = `rgba(34, 211, 238, ${opacity})`
+        ctx.strokeStyle = colorRef.current
+        ctx.globalAlpha = opacity
         ctx.lineWidth = 1
 
         ctx.stroke()
+
+        ctx.globalAlpha = 1
       })
     }
 
     // Dibujar los nodos
     function drawNodes() {
-      ctx.fillStyle = '#22d3ee'
-      ctx.shadowColor = '#00eaff'
+      ctx.fillStyle = colorRef.current
+      ctx.shadowColor = colorRef.current
       ctx.shadowBlur = 10
 
       nodes.forEach(node => {
@@ -330,12 +341,18 @@ function NetworkBackground() {
     motion.addEventListener('change', startAnimation)
 
     startAnimation()
+    redrawRef.current = () => {
+      if (motion.matches) {
+        drawNetwork(performance.now())
+      }
+    }
 
     // Limpieza de recursos
     return () => {
       cancelAnimationFrame(animationId)
       observer.disconnect()
       motion.removeEventListener('change', startAnimation)
+      redrawRef.current = null
     }
   }, [])
 

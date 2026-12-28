@@ -1,7 +1,7 @@
 import SearchBar from './SearchBar'
 import PulseLine from './PulseLine'
 
-function Hero() {
+function Hero({ themeColor }) {
   return (
     <section
       id="inicio"
@@ -18,7 +18,9 @@ function Hero() {
 
           El pulso de la ciberseguridad
 
-          <span className="relative block w-fit mx-auto mt-2 text-cyan-400">
+          <span className="relative block w-fit mx-auto mt-2
+                 text-[var(--theme-color)]
+                 transition-colors duration-500">
 
             {/* Pulso izquierdo */}
             <span
@@ -27,7 +29,7 @@ function Hero() {
                          w-[22vw] md:w-[32vw]
                          h-10 md:h-16"
             >
-              <PulseLine />
+              <PulseLine themeColor={themeColor} />
             </span>
 
             en Uruguay
@@ -39,7 +41,7 @@ function Hero() {
                          w-[22vw] md:w-[32vw]
                          h-10 md:h-16"
             >
-              <PulseLine reverse={true} />
+              <PulseLine reverse={true} themeColor={themeColor} />
             </span>
 
           </span>

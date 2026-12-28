@@ -31,7 +31,7 @@ function ContentCard({ publication }) {
 
         <div
           className="flex items-center gap-2"
-          style={{ color: category.color }}
+          style={{ color: category.textColor ?? category.color }}
         >
           <Icon size={26} aria-hidden="true" />
 

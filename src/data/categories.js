@@ -31,6 +31,7 @@ export const categories = [
     name: 'Noticias',
     icon: Newspaper,
     color: '#2563EB',
+    textColor: '#6098FF',
   },
   {
     id: 'analysis',

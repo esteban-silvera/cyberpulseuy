@@ -5,7 +5,7 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <header className="bg-[#080D17] border-b border-cyan-500/30">
+    <header className="bg-[#080D17] border-b theme-navbar">
       <nav
         className="max-w-7xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between"
         aria-label="Navegación principal"
@@ -19,21 +19,20 @@ function Navbar() {
         >
           <Activity
             size={40}
-            className="text-cyan-400 transition-all duration-300
-                       group-hover:drop-shadow-[0_0_8px_#22d3ee]
-                       motion-safe:group-hover:scale-110"
+            className="theme-logo transition-all duration-500
+             motion-safe:group-hover:scale-110"
             aria-hidden="true"
           />
 
           <span className="text-2xl font-bold text-white">
-            CyberPulse<span className="text-cyan-400">UY</span>
+            CyberPulse<span className="theme-text">UY</span>
           </span>
         </a>
 
         {/* Botón hamburguesa */}
         <button
           type="button"
-          className="md:hidden p-2 text-cyan-400 hover:text-cyan-200 transition-colors"
+          className="md:hidden p-2 theme-text hover:brightness-125"
           onClick={() => setMenuOpen(open => !open)}
           aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
           aria-expanded={menuOpen}
@@ -55,7 +54,7 @@ function Navbar() {
             <a
               href="#inicio"
               onClick={() => setMenuOpen(false)}
-              className="text-cyan-400 border-b-2 border-cyan-400 pb-2"
+              className="theme-active border-b-2 pb-2"
             >
               Inicio
             </a>

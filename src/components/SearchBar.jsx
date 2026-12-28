@@ -36,12 +36,10 @@ function SearchBar() {
   return (
     <div className="max-w-3xl mx-auto mt-10">
       <div
-        className="flex items-center gap-4 px-5 py-4
-                   bg-slate-900/70 backdrop-blur-md
-                   border border-slate-500 rounded-2xl
-                   transition-all duration-300
-                   focus-within:border-cyan-400
-                   focus-within:shadow-[0_0_20px_#22d3ee30]"
+        className="search-container flex items-center gap-4
+             px-5 py-4 bg-slate-900/70 backdrop-blur-md
+             border border-slate-500 rounded-2xl
+             transition-all duration-500"
       >
         <Search
           size={26}

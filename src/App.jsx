@@ -5,11 +5,20 @@ import Hero from './components/Hero'
 import NetworkBackground from './components/NetworkBackground'
 import CategoryFilter from './components/CategoryFilter'
 import ContentCard from './components/ContentCard'
+import { categories } from './data/categories'
 
 import publications from './data/publications.json'
 
 function App() {
   const [selectedCategory, setSelectedCategory] = useState('all')
+  // Obtener la categoría activa
+  const activeCategory = categories.find(
+    category => category.id === selectedCategory
+  )
+
+  // Obtener el color del tema
+  const themeColor = activeCategory?.color ?? '#22D3EE'
+  const themeTextColor = activeCategory?.textColor ?? themeColor
 
   // Filtrar publicaciones por categoría
   const filteredPublications = publications.filter(
@@ -19,10 +28,17 @@ function App() {
   )
 
   return (
-    <div className="relative min-h-screen bg-[#080D17]">
+    <div
+      className="relative min-h-screen bg-[#080D17]"
+      style={{
+        '--theme-color': themeColor,
+        '--theme-text-color': themeTextColor,
+      }}
+    >
 
       {/* Fondo animado */}
-      <NetworkBackground />
+      <NetworkBackground themeColor={themeColor} />
+
 
       {/* Contenido principal */}
       <div className="relative z-10">
@@ -31,7 +47,7 @@ function App() {
 
         <main>
 
-          <Hero />
+          <Hero themeColor={themeColor} />
 
           <CategoryFilter
             selectedCategory={selectedCategory}

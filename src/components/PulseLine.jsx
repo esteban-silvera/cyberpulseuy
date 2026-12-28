@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react'
 
-function PulseLine({ reverse = false }) {
+function PulseLine({
+  reverse = false,
+  themeColor = '#22D3EE'
+}) {
   const canvasRef = useRef(null)
 
   useEffect(() => {
@@ -89,7 +92,7 @@ function PulseLine({ reverse = false }) {
       ctx.beginPath()
       ctx.moveTo(0, centerY)
       ctx.lineTo(width, centerY)
-      ctx.strokeStyle = 'rgba(0, 212, 255, 0.20)'
+      ctx.strokeStyle = `${themeColor}33`
       ctx.lineWidth = 1.5
       ctx.stroke()
 
@@ -105,9 +108,9 @@ function PulseLine({ reverse = false }) {
           0
         )
 
-        gradient.addColorStop(0, 'rgba(0, 212, 255, 0)')
-        gradient.addColorStop(0.45, 'rgba(0, 212, 255, 0.55)')
-        gradient.addColorStop(1, '#80f7ff')
+        gradient.addColorStop(0, `${themeColor}00`)
+        gradient.addColorStop(0.45, `${themeColor}8C`)
+        gradient.addColorStop(1, themeColor)
 
         ctx.beginPath()
         ctx.moveTo(start * width, getY(start))
@@ -119,12 +122,12 @@ function PulseLine({ reverse = false }) {
 
         ctx.lineTo(end * width, getY(end))
 
-        ctx.strokeStyle = reduced ? '#22d3ee' : gradient
+        ctx.strokeStyle = reduced ? themeColor : gradient
         ctx.lineWidth = width < 150 ? 1.5 : 2.5
         ctx.lineCap = 'round'
         ctx.lineJoin = 'round'
 
-        ctx.shadowColor = '#00eaff'
+        ctx.shadowColor = themeColor
         ctx.shadowBlur = 8
         ctx.stroke()
         ctx.shadowBlur = 0
@@ -138,8 +141,8 @@ function PulseLine({ reverse = false }) {
         ctx.beginPath()
         ctx.arc(x, y, width < 150 ? 1.8 : 3, 0, Math.PI * 2)
 
-        ctx.fillStyle = '#e0ffff'
-        ctx.shadowColor = '#00eaff'
+        ctx.fillStyle = '#FFFFFF'
+        ctx.shadowColor = themeColor
         ctx.shadowBlur = 14
 
         ctx.fill()
@@ -184,7 +187,7 @@ function PulseLine({ reverse = false }) {
       observer.disconnect()
       motion.removeEventListener('change', startAnimation)
     }
-  }, [])
+  }, [themeColor])
 
   return (
     <canvas

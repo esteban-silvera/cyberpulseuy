@@ -11,13 +11,11 @@
   perspective: 350px;
   perspective-origin: center 45%;
 
-  mask-image: linear-gradient(
-  to bottom,
-  transparent 55%,
-  black 70%,
-  black 80%,
-  transparent 100%
-);
+  mask-image: linear-gradient(to bottom,
+      transparent 55%,
+      black 70%,
+      black 80%,
+      transparent 100%);
 }
 
 .cyber-grid::before {
@@ -30,21 +28,22 @@
   top: 55%;
 
   background-image:
-    linear-gradient(
-      rgba(0, 212, 255, 0.22) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(0, 212, 255, 0.22) 1px,
-      transparent 1px
-    );
+    linear-gradient(color-mix(in srgb,
+        var(--theme-color) 22%,
+        transparent) 1px,
+      transparent 1px),
+    linear-gradient(90deg,
+      color-mix(in srgb,
+        var(--theme-color) 22%,
+        transparent) 1px,
+      transparent 1px);
 
   background-size: 50px 50px;
 
   transform: rotateX(65deg);
   transform-origin: top center;
 }
+
 /* Ajustes de la cuadrícula para dispositivos móviles */
 
 @media (max-width: 767px) {
@@ -63,13 +62,11 @@
   height: 100%;
   pointer-events: none;
 
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 12%,
-    black 88%,
-    transparent 100%
-  );
+  mask-image: linear-gradient(to right,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%);
 }
 
 /* Invertir el pulso derecho */
@@ -116,18 +113,13 @@
 /* Efecto al pasar el mouse */
 
 .category-button:hover {
-  background-color: color-mix(
-    in srgb,
-    var(--category-color) 12%,
-    #080d17
-  );
+  background-color: color-mix(in srgb,
+      var(--category-color) 12%,
+      #080d17);
 
-  box-shadow: 0 0 18px
-    color-mix(
-      in srgb,
+  box-shadow: 0 0 18px color-mix(in srgb,
       var(--category-color) 35%,
-      transparent
-    );
+      transparent);
 
   transform: translateY(-3px);
 }
@@ -135,18 +127,13 @@
 /* Categoría seleccionada */
 
 .category-button[aria-pressed="true"] {
-  background-color: color-mix(
-    in srgb,
-    var(--category-color) 20%,
-    #080d17
-  );
+  background-color: color-mix(in srgb,
+      var(--category-color) 20%,
+      #080d17);
 
-  box-shadow: 0 0 20px
-    color-mix(
-      in srgb,
+  box-shadow: 0 0 20px color-mix(in srgb,
       var(--category-color) 40%,
-      transparent
-    );
+      transparent);
 }
 
 /* Navegación mediante teclado */
@@ -210,18 +197,13 @@
   .content-card:hover {
     transform: translateY(-4px);
 
-    background-color: color-mix(
-      in srgb,
-      var(--category-color) 6%,
-      #0f172a
-    );
+    background-color: color-mix(in srgb,
+        var(--category-color) 6%,
+        #0f172a);
 
-    box-shadow: 0 0 24px
-      color-mix(
-        in srgb,
+    box-shadow: 0 0 24px color-mix(in srgb,
         var(--category-color) 25%,
-        transparent
-      );
+        transparent);
   }
 }
 
@@ -243,4 +225,68 @@
   .content-card:hover {
     transform: none;
   }
+}
+
+/* ==========================================
+   CYBERPULSE - SISTEMA DE TEMAS DINÁMICOS
+   ========================================== */
+
+/* Texto dinámico */
+
+.theme-text {
+  color: var(--theme-text-color);
+  transition: color 0.5s ease;
+}
+
+/* Borde inferior de la Navbar */
+
+.theme-navbar {
+  border-bottom-color: color-mix(in srgb,
+      var(--theme-color) 35%,
+      transparent);
+
+  transition: border-color 0.5s ease;
+}
+
+/* Logo del electrocardiograma */
+
+.theme-logo {
+  color: var(--theme-color);
+}
+
+/* Resplandor del logo */
+
+.group:hover .theme-logo {
+  filter: drop-shadow(0 0 8px var(--theme-color));
+}
+
+/* Enlace activo de navegación */
+
+.theme-active {
+  color: var(--theme-text-color);
+  border-color: var(--theme-color);
+
+  transition:
+    color 0.5s ease,
+    border-color 0.5s ease;
+}
+
+/* Resplandor del buscador */
+
+.search-container:focus-within {
+  border-color: var(--theme-color);
+
+  box-shadow: 0 0 20px color-mix(in srgb,
+      var(--theme-color) 30%,
+      transparent);
+}
+
+/* Icono del buscador */
+
+.search-container svg {
+  transition: color 0.5s ease;
+}
+
+.search-container:focus-within svg {
+  color: var(--theme-color);
 }
