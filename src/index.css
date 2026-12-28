@@ -52,3 +52,28 @@
     background-size: 32px 32px;
   }
 }
+
+/* ==========================================
+   CYBERPULSE - ELECTROCARDIOGRAMA CANVAS
+   ========================================== */
+
+.pulse-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+}
+
+/* Invertir el pulso derecho */
+
+.pulse-reverse {
+  transform: scaleX(-1);
+}
