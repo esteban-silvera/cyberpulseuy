@@ -77,3 +77,108 @@
 .pulse-reverse {
   transform: scaleX(-1);
 }
+
+/* ==========================================
+   CYBERPULSE - FILTROS DE CATEGORÍAS
+   ========================================== */
+
+.category-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 12px 24px;
+
+  background-color: rgba(8, 13, 23, 0.85);
+
+  border: 2px solid var(--category-color);
+  border-radius: 9999px;
+
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* Color del icono */
+
+.category-button svg {
+  color: var(--category-color);
+}
+
+/* Efecto al pasar el mouse */
+
+.category-button:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--category-color) 12%,
+    #080d17
+  );
+
+  box-shadow: 0 0 18px
+    color-mix(
+      in srgb,
+      var(--category-color) 35%,
+      transparent
+    );
+
+  transform: translateY(-3px);
+}
+
+/* Categoría seleccionada */
+
+.category-button[aria-pressed="true"] {
+  background-color: color-mix(
+    in srgb,
+    var(--category-color) 20%,
+    #080d17
+  );
+
+  box-shadow: 0 0 20px
+    color-mix(
+      in srgb,
+      var(--category-color) 40%,
+      transparent
+    );
+}
+
+/* Navegación mediante teclado */
+
+.category-button:focus-visible {
+  outline: 2px solid var(--category-color);
+  outline-offset: 5px;
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 767px) {
+  .category-button {
+    padding: 10px 16px;
+    font-size: 14px;
+    gap: 8px;
+  }
+
+  .category-button svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  .category-button {
+    transition: none;
+  }
+
+  .category-button:hover {
+    transform: none;
+  }
+}
