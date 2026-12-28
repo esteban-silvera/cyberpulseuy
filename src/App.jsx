@@ -1,15 +1,22 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import NetworkBackground from './components/NetworkBackground'
 
 function App() {
   return (
-    <div className="min-h-screen bg-[#080D17]">
+    <div className="relative min-h-screen bg-[#080D17]">
 
-      <Navbar />
+      {/* Fondo de nodos */}
+      <NetworkBackground />
 
-      <main>
-        <Hero />
-      </main>
+      {/* Contenido principal */}
+      <div className="relative z-10">
+        <Navbar />
+
+        <main>
+          <Hero />
+        </main>
+      </div>
 
     </div>
   )
