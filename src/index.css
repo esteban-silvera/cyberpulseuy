@@ -182,3 +182,65 @@
     transform: none;
   }
 }
+
+/* ==========================================
+   CYBERPULSE - TARJETAS DE CONTENIDO
+   ========================================== */
+
+.content-card {
+  position: relative;
+
+  padding: 24px;
+
+  background-color: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(12px);
+
+  border: 1px solid var(--category-color);
+  border-radius: 16px;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+/* Iluminación al pasar el mouse */
+
+@media (hover: hover) {
+  .content-card:hover {
+    transform: translateY(-4px);
+
+    background-color: color-mix(
+      in srgb,
+      var(--category-color) 6%,
+      #0f172a
+    );
+
+    box-shadow: 0 0 24px
+      color-mix(
+        in srgb,
+        var(--category-color) 25%,
+        transparent
+      );
+  }
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 767px) {
+  .content-card {
+    padding: 18px;
+  }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  .content-card {
+    transition: none;
+  }
+
+  .content-card:hover {
+    transform: none;
+  }
+}
