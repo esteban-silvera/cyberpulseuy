@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 import Navbar from './components/Navbar'
 import NetworkBackground from './components/NetworkBackground'
-
+import NotFound from './pages/NotFound'
 import Home from './pages/Home'
 
 import { categories } from './data/categories'
@@ -73,7 +73,10 @@ function App() {
             path="/acerca-de"
             element={<About />}
           />
-
+          <Route
+            path="*"
+            element={<NotFound />}
+          />
         </Routes>
 
       </div>
