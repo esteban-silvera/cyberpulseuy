@@ -7,12 +7,27 @@ import Home from './pages/Home'
 
 import { categories } from './data/categories'
 
+import { Routes, Route, useLocation } from 'react-router'
+
+import Statistics from './pages/Statistics'
+import About from './pages/About'
+
 function App() {
   const [selectedCategory, setSelectedCategory] = useState('all')
+  const location = useLocation()
+  // Determinar el tema según la página actual
+  let activeCategoryId = selectedCategory
 
-  // Obtener la categoría activa
+  if (location.pathname === '/estadisticas') {
+    activeCategoryId = 'analysis'
+  }
+
+  if (location.pathname === '/acerca-de') {
+    activeCategoryId = 'all'
+  }
+
   const activeCategory = categories.find(
-    category => category.id === selectedCategory
+    category => category.id === activeCategoryId
   )
 
   // Obtener los colores del tema
@@ -36,11 +51,30 @@ function App() {
 
         <Navbar />
 
-        <Home
-          selectedCategory={selectedCategory}
-          onSelectCategory={setSelectedCategory}
-          themeColor={themeColor}
-        />
+        <Routes>
+
+          <Route
+            path="/"
+            element={
+              <Home
+                selectedCategory={selectedCategory}
+                onSelectCategory={setSelectedCategory}
+                themeColor={themeColor}
+              />
+            }
+          />
+
+          <Route
+            path="/estadisticas"
+            element={<Statistics />}
+          />
+
+          <Route
+            path="/acerca-de"
+            element={<About />}
+          />
+
+        </Routes>
 
       </div>
     </div>

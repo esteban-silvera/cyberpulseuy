@@ -1,33 +1,52 @@
 import { useState } from 'react'
+import { Link, NavLink } from 'react-router'
 import { Activity, Menu, X } from 'lucide-react'
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
+  // Enlaces de navegación
+  const navigationLinks = [
+    {
+      name: 'Inicio',
+      path: '/',
+    },
+    {
+      name: 'Estadísticas',
+      path: '/estadisticas',
+    },
+    {
+      name: 'Acerca de',
+      path: '/acerca-de',
+    },
+  ]
+
   return (
     <header className="bg-[#080D17] border-b theme-navbar">
+
       <nav
         className="max-w-7xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between"
         aria-label="Navegación principal"
       >
 
         {/* Logo */}
-        <a
-          href="#inicio"
+        <Link
+          to="/"
           onClick={() => setMenuOpen(false)}
           className="group flex items-center gap-3"
         >
           <Activity
             size={40}
             className="theme-logo transition-all duration-500
-             motion-safe:group-hover:scale-110"
+                       motion-safe:group-hover:scale-110"
             aria-hidden="true"
           />
 
           <span className="text-2xl font-bold text-white">
             CyberPulse<span className="theme-text">UY</span>
           </span>
-        </a>
+
+        </Link>
 
         {/* Botón hamburguesa */}
         <button
@@ -50,30 +69,30 @@ function Navbar() {
             md:flex md:w-auto md:flex-row md:items-center md:mt-0
           `}
         >
-          <li>
-            <a
-              href="#inicio"
-              onClick={() => setMenuOpen(false)}
-              className="theme-active border-b-2 pb-2"
-            >
-              Inicio
-            </a>
-          </li>
 
-          <li>
-            <span className="text-slate-400">
-              Estadísticas
-            </span>
-          </li>
+          {navigationLinks.map(link => (
+            <li key={link.path}>
 
-          <li>
-            <span className="text-slate-400">
-              Acerca de
-            </span>
-          </li>
+              <NavLink
+                to={link.path}
+                end
+                onClick={() => setMenuOpen(false)}
+                className={({ isActive }) =>
+                  isActive
+                    ? 'theme-active border-b-2 pb-2'
+                    : 'text-slate-400 hover:text-white transition-colors duration-300 pb-2'
+                }
+              >
+                {link.name}
+              </NavLink>
+
+            </li>
+          ))}
+
         </ul>
 
       </nav>
+
     </header>
   )
 }
