@@ -1,5 +1,5 @@
 import { categories } from '../data/categories'
-
+import { Link } from 'react-router'
 function ContentCard({ publication }) {
 
   const category = categories.find(
@@ -19,8 +19,9 @@ function ContentCard({ publication }) {
   })
 
   return (
-    <article
-      className="content-card"
+    <Link
+      to={`/publicacion/${publication.id}`}
+      className="content-card block"
       style={{
         '--category-color': category.color,
       }}
@@ -75,7 +76,7 @@ function ContentCard({ publication }) {
 
       </div>
 
-    </article>
+    </Link>
   )
 }
 
