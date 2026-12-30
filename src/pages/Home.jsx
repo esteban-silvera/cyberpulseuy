@@ -2,7 +2,7 @@ import Hero from '../components/Hero'
 import CategoryFilter from '../components/CategoryFilter'
 import ContentCard from '../components/ContentCard'
 
-import publications from '../data/publications.json'
+import publications from '../data/publications.js'
 
 function Home({
   selectedCategory,

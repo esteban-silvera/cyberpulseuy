@@ -13,7 +13,7 @@ import IncidentDetails from '../components/publications/incidents/IncidentDetail
 import SeverityAssessment from '../components/publications/incidents/SeverityAssessment'
 
 // Datos
-import publications from '../data/publications.json'
+import publications from '../data/publications.js'
 import { categories } from '../data/categories'
 
 // Páginas

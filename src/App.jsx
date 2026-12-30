@@ -6,7 +6,7 @@ import NotFound from './pages/NotFound'
 import Home from './pages/Home'
 import PublicationDetail from './pages/PublicationDetail'
 import { categories } from './data/categories'
-import publications from './data/publications.json'
+import publications from './data/publications.js'
 import {
   Routes,
   Route,
