@@ -1,5 +1,5 @@
 import { Clock3 } from 'lucide-react'
-import { formatDate } from '../../utils/formatDate'
+import { formatDate } from '../../../utils/formatDate'
 
 function IncidentTimeline({ timeline = [] }) {
 

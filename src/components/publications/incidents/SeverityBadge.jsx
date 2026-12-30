@@ -1,5 +1,5 @@
 import { ArrowDown } from 'lucide-react'
-import { severityLevels } from '../../data/severityLevels'
+import { severityLevels } from '../../../data/severityLevels'
 
 function SeverityBadge({ level, onClick }) {
 

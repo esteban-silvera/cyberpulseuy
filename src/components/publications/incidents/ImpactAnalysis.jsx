@@ -5,7 +5,7 @@ import {
   ChartNoAxesCombined,
 } from 'lucide-react'
 
-import { impactStatuses } from '../../data/impactStatuses'
+import { impactStatuses } from '../../../data/impactStatuses'
 
 const dimensions = [
   {
