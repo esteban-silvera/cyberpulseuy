@@ -9,8 +9,8 @@ import IncidentTimeline from '../components/publications/IncidentTimeline'
 import NotFound from './NotFound'
 import ImpactAnalysis from '../components/publications/ImpactAnalysis'
 import IncidentFacts from '../components/publications/IncidentFacts'
-
-
+import Recommendations from '../components/publications/Recommendations'
+import Sources from '../components/publications/Sources'
 
 function PublicationDetail() {
     const { id } = useParams()
@@ -147,6 +147,11 @@ function PublicationDetail() {
                     unconfirmedInformation={publication.unconfirmedInformation}
                 />
             )}
+            <Recommendations
+                recommendations={publication.recommendations}
+            />
+            <Sources sources={publication.sources} />
+
 
             {/* Evaluación de gravedad */}
             {publication.category === 'incidents' && (
