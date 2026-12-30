@@ -290,3 +290,77 @@
 .search-container:focus-within svg {
   color: var(--theme-color);
 }
+
+/* ==========================================
+   CYBERPULSE - INDICADOR DE GRAVEDAD
+   ========================================== */
+
+.severity-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 9px 16px;
+
+  border: 1px solid var(--severity-color);
+  border-radius: 10px;
+
+  background-color: color-mix(
+    in srgb,
+    var(--severity-color) 8%,
+    #080d17
+  );
+
+  color: var(--severity-color);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* Efecto al pasar el mouse */
+
+@media (hover: hover) {
+  .severity-badge:hover {
+    background-color: color-mix(
+      in srgb,
+      var(--severity-color) 16%,
+      #080d17
+    );
+
+    box-shadow: 0 0 16px
+      color-mix(
+        in srgb,
+        var(--severity-color) 25%,
+        transparent
+      );
+
+    transform: translateY(-2px);
+  }
+}
+
+/* Navegación por teclado */
+
+.severity-badge:focus-visible {
+  outline: 2px solid var(--severity-color);
+  outline-offset: 4px;
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  .severity-badge {
+    transition: none;
+  }
+
+  .severity-badge:hover {
+    transform: none;
+  }
+}

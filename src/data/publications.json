@@ -8,6 +8,11 @@
     "organization": "Antel",
     "sector": "Telecomunicaciones",
     "incidentType": "Acceso no autorizado",
+    "severity": {
+      "level": "unassessed",
+      "justification": "Antel confirmó el acceso no autorizado, pero las fuentes públicas analizadas no permiten determinar si existió exfiltración de información biométrica ni cuántos usuarios resultaron efectivamente afectados. La clasificación de gravedad queda pendiente.",
+      "assessedBy": "CyberPulseUY"
+    },
     "summary": "Antel confirmó un acceso no autorizado a TuID y una posible afectación de datos biométricos de hasta 163 usuarios.",
     "content": "Tras detectar un incidente en su sistema de autenticación, Antel realizó una investigación forense que identificó una posible afectación de características biométricas asociadas a enrolamientos realizados entre febrero y octubre de 2020.",
     "tags": [
