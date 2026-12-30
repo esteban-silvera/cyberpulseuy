@@ -11,6 +11,11 @@ import ImpactAnalysis from '../components/publications/ImpactAnalysis'
 import IncidentFacts from '../components/publications/IncidentFacts'
 import Recommendations from '../components/publications/Recommendations'
 import Sources from '../components/publications/Sources'
+import SharePublication from '../components/publications/SharePublication'
+
+
+
+
 
 function PublicationDetail() {
     const { id } = useParams()
@@ -183,6 +188,7 @@ function PublicationDetail() {
 
                 </section>
             )}
+            <SharePublication title={publication.title} />
 
         </main>
     )
