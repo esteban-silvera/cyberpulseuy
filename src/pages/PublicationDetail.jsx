@@ -5,8 +5,12 @@ import SeverityBadge from '../components/publications/SeverityBadge'
 import IncidentOverview from '../components/publications/IncidentOverview'
 import publications from '../data/publications.json'
 import { categories } from '../data/categories'
-
+import IncidentTimeline from '../components/publications/IncidentTimeline'
 import NotFound from './NotFound'
+import ImpactAnalysis from '../components/publications/ImpactAnalysis'
+import IncidentFacts from '../components/publications/IncidentFacts'
+
+
 
 function PublicationDetail() {
     const { id } = useParams()
@@ -129,6 +133,19 @@ function PublicationDetail() {
             {/* Información general del incidente */}
             {publication.category === 'incidents' && (
                 <IncidentOverview publication={publication} />
+            )}
+            {/* Cronología del incidente */}
+            {publication.category === 'incidents' && (
+                <IncidentTimeline timeline={publication.timeline} />
+            )}
+            {publication.category === 'incidents' && (
+                <ImpactAnalysis impact={publication.impact} />
+            )}
+            {publication.category === 'incidents' && (
+                <IncidentFacts
+                    confirmedFacts={publication.confirmedFacts}
+                    unconfirmedInformation={publication.unconfirmedInformation}
+                />
             )}
 
             {/* Evaluación de gravedad */}

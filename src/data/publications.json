@@ -38,9 +38,18 @@
       "potentiallyAffectedData": [
         "Minucias de huellas dactilares"
       ],
-      "confidentiality": "Potencial afectación",
-      "integrity": "Sin evidencia pública de afectación",
-      "availability": "Sin afectación operativa reportada por Antel"
+      "confidentiality": {
+        "status": "potential",
+        "description": "Potencial afectación de información biométrica."
+      },
+      "integrity": {
+        "status": "unknown",
+        "description": "Sin evidencia pública de alteración de datos."
+      },
+      "availability": {
+        "status": "noImpactReported",
+        "description": "Sin afectación operativa reportada por Antel."
+      }
     },
     "confirmedFacts": [
       "Antel confirmó un acceso no autorizado a la plataforma TuID.",
