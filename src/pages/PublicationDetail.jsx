@@ -12,7 +12,7 @@ import IncidentFacts from '../components/publications/IncidentFacts'
 import Recommendations from '../components/publications/Recommendations'
 import Sources from '../components/publications/Sources'
 import SharePublication from '../components/publications/SharePublication'
-
+import { formatDate } from '../utils/formatDate'
 
 
 
@@ -122,13 +122,7 @@ function PublicationDetail() {
                         Último comunicado analizado ·{' '}
 
                         <time dateTime={publication.date}>
-                            {new Date(
-                                `${publication.date}T00:00:00`
-                            ).toLocaleDateString('es-UY', {
-                                day: 'numeric',
-                                month: 'long',
-                                year: 'numeric',
-                            })}
+                            {formatDate(publication.date)}
                         </time>
 
                     </span>

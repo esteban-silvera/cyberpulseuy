@@ -1,5 +1,7 @@
 import { categories } from '../data/categories'
 import { Link } from 'react-router'
+import { formatDate } from '../utils/formatDate'
+
 function ContentCard({ publication }) {
 
   const category = categories.find(
@@ -10,13 +12,7 @@ function ContentCard({ publication }) {
 
   const Icon = category.icon
 
-  const formattedDate = new Date(
-    `${publication.date}T00:00:00`
-  ).toLocaleDateString('es-UY', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  })
+  const formattedDate = formatDate(publication.date, 'short')
 
   return (
     <Link

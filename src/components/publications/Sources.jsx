@@ -1,3 +1,5 @@
+import { formatDate } from '../../utils/formatDate'
+
 import {
   BookOpen,
   FileText,
@@ -20,16 +22,6 @@ function getSourceUrl(url) {
   }
 }
 
-function formatDate(date) {
-  return new Date(`${date}T00:00:00`).toLocaleDateString(
-    'es-UY',
-    {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    }
-  )
-}
 
 function Sources({ sources = [] }) {
   const validSources = (sources ?? [])
