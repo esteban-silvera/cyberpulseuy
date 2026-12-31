@@ -17,7 +17,7 @@ function ContentCard({ publication }) {
   return (
     <Link
       to={`/publicacion/${publication.id}`}
-      className="content-card block"
+      className="content-card flex flex-col h-full"
       style={{
         '--category-color': category.color,
       }}
@@ -57,7 +57,7 @@ function ContentCard({ publication }) {
       </p>
 
       {/* Etiquetas */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 mt-auto">
 
         {publication.tags.slice(0, 3).map(tag => (
           <span

@@ -1,0 +1,39 @@
+{
+  "id": "",
+  "title": "",
+  "category": "incidents",
+  "date": "",
+  "country": "Uruguay",
+  "organization": "",
+  "sector": "",
+  "incidentType": "",
+  "severity": {
+    "level": "unassessed",
+    "justification": "",
+    "assessedBy": "CyberPulseUY"
+  },
+  "summary": "",
+  "content": "",
+  "tags": [],
+  "timeline": [],
+  "impact": {
+    "potentiallyAffectedUsersMax": null,
+    "potentiallyAffectedData": [],
+    "confidentiality": {
+      "status": "unknown",
+      "description": ""
+    },
+    "integrity": {
+      "status": "unknown",
+      "description": ""
+    },
+    "availability": {
+      "status": "unknown",
+      "description": ""
+    }
+  },
+  "confirmedFacts": [],
+  "unconfirmedInformation": [],
+  "recommendations": [],
+  "sources": []
+}

@@ -15,7 +15,8 @@ function SeverityAssessment({ severity, severityRef }) {
       </h3>
 
       <p className="text-slate-300 leading-relaxed">
-        {severity?.justification ?? 'Evaluación pendiente.'}
+        {severity?.justification?.trim() ||
+          'La evaluación de gravedad de este incidente se encuentra pendiente.'}
       </p>
 
       {severity?.assessedBy && (
