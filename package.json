@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "test": "node --test",
     "validate": "node scripts/validatePublications.js",
     "prebuild": "npm run validate",
     "build": "vite build",
