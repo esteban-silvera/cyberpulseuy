@@ -1,4 +1,6 @@
 import { categories } from '../data/categories'
+import { Link } from 'react-router'
+import { formatDate } from '../utils/formatDate'
 
 function ContentCard({ publication }) {
 
@@ -10,17 +12,12 @@ function ContentCard({ publication }) {
 
   const Icon = category.icon
 
-  const formattedDate = new Date(
-    `${publication.date}T00:00:00`
-  ).toLocaleDateString('es-UY', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  })
+  const formattedDate = formatDate(publication.date, 'short')
 
   return (
-    <article
-      className="content-card"
+    <Link
+      to={`/publicacion/${publication.id}`}
+      className="content-card flex flex-col h-full"
       style={{
         '--category-color': category.color,
       }}
@@ -60,7 +57,7 @@ function ContentCard({ publication }) {
       </p>
 
       {/* Etiquetas */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 mt-auto">
 
         {publication.tags.slice(0, 3).map(tag => (
           <span
@@ -75,7 +72,7 @@ function ContentCard({ publication }) {
 
       </div>
 
-    </article>
+    </Link>
   )
 }
 
